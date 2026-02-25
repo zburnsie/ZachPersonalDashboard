@@ -1,26 +1,32 @@
 .sidebar {
   width: 220px;
   min-height: 100vh;
-  background: #111;
+  background: #e8e2ca;
   display: flex;
   flex-direction: column;
   padding: 1.5rem 0;
   flex-shrink: 0;
+  border-right: 1px solid #c8bc98;
 }
 
 .brand {
-  font-size: 1rem;
+  font-size: 0.85rem;
   font-weight: 700;
-  color: #fff;
-  padding: 0 1.25rem 1.5rem;
-  border-bottom: 1px solid #222;
+  color: #007a6c;
+  padding: 0 1.25rem 1.25rem;
+  border-bottom: 1px solid #c8bc98;
   margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
 }
+
+.brand::before { content: '[ '; color: #b0a888; }
+.brand::after  { content: ' ]'; color: #b0a888; }
 
 .nav {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.1rem;
   flex: 1;
   padding: 0 0.75rem;
 }
@@ -29,42 +35,48 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.6rem 0.75rem;
-  border-radius: 6px;
-  color: #888;
+  padding: 0.55rem 0.75rem;
+  border-radius: 2px;
+  color: #9a9080;
   text-decoration: none;
-  font-size: 0.9rem;
-  transition: background 0.15s, color 0.15s;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: background 0.1s, color 0.1s;
 }
 
 .navItem:hover {
-  background: #1a1a1a;
-  color: #ddd;
+  background: #ddd8c0;
+  color: #1e1a0e;
 }
 
 .navItem.active {
-  background: #1e3a5f;
-  color: #60a5fa;
+  background: #d0ede8;
+  color: #007a6c;
 }
 
 .icon {
-  width: 1.25rem;
+  width: 1.1rem;
   text-align: center;
+  font-size: 0.8rem;
 }
 
 .logout {
-  margin: 1rem 1.5rem 0;
-  padding: 0.5rem;
+  margin: 1rem 0.75rem 0;
+  padding: 0.45rem 0.75rem;
   background: none;
-  border: 1px solid #333;
-  border-radius: 6px;
-  color: #666;
+  border: 1px solid #c8bc98;
+  border-radius: 2px;
+  color: #9a9080;
   cursor: pointer;
-  font-size: 0.85rem;
-  transition: border-color 0.15s, color 0.15s;
+  font-size: 0.68rem;
+  font-family: 'Courier New', Courier, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: all 0.1s;
 }
 
 .logout:hover {
-  border-color: #555;
-  color: #999;
+  border-color: #cc2244;
+  color: #cc2244;
 }

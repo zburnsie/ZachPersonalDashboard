@@ -1,6 +1,9 @@
 import client from './client';
 
 export const spotifyApi = {
+  getStatus: () =>
+    client.get<{ connected: boolean }>('/spotify/status').then((r) => r.data),
+
   getAuthUrl: () =>
     client.get<{ url: string }>('/spotify/auth-url').then((r) => r.data.url),
 

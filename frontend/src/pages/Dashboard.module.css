@@ -3,11 +3,16 @@
 }
 
 .heading {
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   font-weight: 700;
   margin-bottom: 1.5rem;
-  color: #f9fafb;
+  color: #007a6c;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
 }
+
+.heading::before { content: '[ '; color: #b0a888; }
+.heading::after  { content: ' ]'; color: #b0a888; }
 
 .grid {
   display: grid;
@@ -16,19 +21,19 @@
 }
 
 .card {
-  background: #111;
-  border: 1px solid #1f1f1f;
-  border-radius: 10px;
+  background: #ede7d2;
+  border: 1px solid #c8bc98;
+  border-radius: 2px;
   padding: 1.25rem;
 }
 
 .card h2 {
-  font-size: 1rem;
-  font-weight: 600;
-  color: #9ca3af;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #8a8070;
   margin-bottom: 1rem;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.14em;
 }
 
 .listItem {
@@ -36,9 +41,9 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 0;
-  border-bottom: 1px solid #1f1f1f;
-  font-size: 0.9rem;
-  color: #d1d5db;
+  border-bottom: 1px solid #d8d2be;
+  font-size: 0.85rem;
+  color: #1e1a0e;
   flex-wrap: wrap;
 }
 
@@ -47,33 +52,38 @@
 }
 
 .label {
-  color: #6b7280;
-  font-size: 0.8rem;
+  color: #8a8070;
+  font-size: 0.7rem;
   white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
 .badge {
-  background: #1e3a5f;
-  color: #60a5fa;
-  padding: 0.15rem 0.5rem;
-  border-radius: 4px;
-  font-size: 0.75rem;
+  background: #d0ede8;
+  color: #007a6c;
+  border: 1px solid #a0d0c8;
+  padding: 0.12rem 0.5rem;
+  border-radius: 2px;
+  font-size: 0.65rem;
   white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
 .progressBar {
   width: 100%;
-  height: 4px;
-  background: #222;
-  border-radius: 2px;
+  height: 3px;
+  background: #d8d2be;
+  border-radius: 1px;
   overflow: hidden;
   margin-top: 0.25rem;
 }
 
 .progressBar div {
   height: 100%;
-  background: #3b82f6;
-  border-radius: 2px;
+  background: #007a6c;
+  border-radius: 1px;
   transition: width 0.3s ease;
 }
 
@@ -92,18 +102,20 @@
 .statValue {
   font-size: 1.75rem;
   font-weight: 700;
-  color: #60a5fa;
+  color: #007a6c;
+  line-height: 1;
 }
 
 .statLabel {
-  font-size: 0.75rem;
-  color: #6b7280;
+  font-size: 0.6rem;
+  color: #8a8070;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.12em;
 }
 
 .empty {
-  color: #4b5563;
-  font-size: 0.875rem;
-  font-style: italic;
+  color: #b0a888;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }

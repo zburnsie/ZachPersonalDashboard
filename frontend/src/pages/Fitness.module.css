@@ -1,0 +1,425 @@
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+
+.page {
+  max-width: 1100px;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.heading {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #007a6c;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.heading::before {
+  content: '[ ';
+  color: #b0a888;
+}
+
+.heading::after {
+  content: ' ]';
+  color: #b0a888;
+}
+
+.ghostBtn {
+  padding: 0.45rem 0.9rem;
+  background: none;
+  color: #9a9080;
+  border: 1px solid #c8bc98;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 0.72rem;
+  font-family: 'Courier New', Courier, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: all 0.1s;
+}
+
+.ghostBtn:hover:not(:disabled) {
+  border-color: #007a6c;
+  color: #007a6c;
+}
+
+.ghostBtn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.primaryBtn {
+  padding: 0.45rem 0.9rem;
+  background: #d0ede8;
+  color: #007a6c;
+  border: 1px solid #007a6c;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 0.72rem;
+  font-family: 'Courier New', Courier, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: all 0.1s;
+}
+
+.primaryBtn:hover {
+  background: #007a6c;
+  color: #f2ecd8;
+}
+
+/* ── HUD strip ───────────────────────────────────────────────────────────── */
+
+.hudStrip {
+  display: flex;
+  margin-bottom: 1.75rem;
+  border: 1px solid #c8bc98;
+  border-radius: 2px;
+  overflow: hidden;
+  background: #ede7d2;
+}
+
+.hudStat {
+  flex: 1;
+  padding: 0.9rem 1.1rem;
+  border-right: 1px solid #c8bc98;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.hudStat:last-child {
+  border-right: none;
+}
+
+.hudLabel {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #b0a888;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.hudIcon {
+  font-size: 0.75rem;
+  color: #9a9080;
+}
+
+.hudValue {
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.hudUnit {
+  font-size: 0.65rem;
+  color: #8a8070;
+  font-weight: normal;
+  margin-left: 0.15rem;
+}
+
+/* ── Tabs ────────────────────────────────────────────────────────────────── */
+
+.tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 1.5rem;
+  border: 1px solid #c8bc98;
+  border-radius: 2px;
+  overflow: hidden;
+  width: fit-content;
+}
+
+.tab {
+  padding: 0.5rem 1.4rem;
+  background: #ede7d2;
+  border: none;
+  border-right: 1px solid #c8bc98;
+  color: #9a9080;
+  cursor: pointer;
+  font-size: 0.72rem;
+  font-family: 'Courier New', Courier, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  transition: all 0.1s;
+}
+
+.tab:last-child {
+  border-right: none;
+}
+
+.tab:hover {
+  color: #1e1a0e;
+  background: #e4deca;
+}
+
+.tabActive {
+  background: #f2ecd8;
+  color: #007a6c;
+  box-shadow: inset 0 -2px 0 #007a6c;
+}
+
+/* ── Data table (recovery + workouts) ───────────────────────────────────── */
+
+.dataTable {
+  border: 1px solid #c8bc98;
+  border-radius: 2px;
+  overflow: hidden;
+  background: #ede7d2;
+}
+
+.tableHead {
+  display: grid;
+  padding: 0.55rem 1rem;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #b0a888;
+  border-bottom: 1px solid #c8bc98;
+  background: #e4deca;
+}
+
+.tableRow {
+  display: grid;
+  padding: 0.8rem 1rem;
+  font-size: 0.875rem;
+  color: #4a4030;
+  border-bottom: 1px solid #d8d2be;
+  align-items: center;
+  transition: background 0.1s;
+}
+
+.tableRow:last-child {
+  border-bottom: none;
+}
+
+.tableRow:hover {
+  background: #e8e2cc;
+}
+
+.dateCell {
+  font-size: 0.7rem;
+  color: #b0a888;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.scoreCell {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.scoreBar {
+  height: 3px;
+  border-radius: 1px;
+  margin-top: 4px;
+  opacity: 0.6;
+}
+
+.metricVal {
+  color: #4a4030;
+}
+
+.metricUnit {
+  font-size: 0.65rem;
+  color: #b0a888;
+  margin-left: 0.1rem;
+}
+
+.unscored {
+  font-size: 0.75rem;
+  color: #b0a888;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ── Sleep cards ─────────────────────────────────────────────────────────── */
+
+.sleepList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sleepCard {
+  background: #ede7d2;
+  border: 1px solid #c8bc98;
+  border-radius: 2px;
+  padding: 1rem 1.1rem;
+}
+
+.sleepCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.8rem;
+}
+
+.sleepDate {
+  font-size: 0.65rem;
+  color: #b0a888;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.25rem;
+}
+
+.sleepDuration {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #005a8a;
+}
+
+.sleepPerfBlock {
+  text-align: right;
+}
+
+.sleepPerfValue {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #005a8a;
+  line-height: 1;
+}
+
+.sleepPerfLabel {
+  font-size: 0.58rem;
+  color: #b0a888;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 0.15rem;
+}
+
+.stageBar {
+  display: flex;
+  height: 5px;
+  gap: 1px;
+  margin-bottom: 0.45rem;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.stageLegend {
+  display: flex;
+  gap: 1.1rem;
+  font-size: 0.65rem;
+  color: #8a8070;
+  flex-wrap: wrap;
+  margin-bottom: 0.65rem;
+}
+
+.sleepMeta {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.78rem;
+  flex-wrap: wrap;
+  border-top: 1px solid #d8d2be;
+  padding-top: 0.55rem;
+}
+
+.metaKey {
+  color: #b0a888;
+  text-transform: uppercase;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  margin-right: 0.3rem;
+}
+
+.metaVal {
+  color: #4a4030;
+}
+
+/* ── Strain badge ────────────────────────────────────────────────────────── */
+
+.strainVal {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* ── Pagination ──────────────────────────────────────────────────────────── */
+
+.pagination {
+  display: flex;
+  gap: 0;
+  margin-top: 1rem;
+  width: fit-content;
+  border: 1px solid #c8bc98;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.pageBtn {
+  padding: 0.45rem 1rem;
+  background: #ede7d2;
+  border: none;
+  border-right: 1px solid #c8bc98;
+  color: #9a9080;
+  cursor: pointer;
+  font-size: 0.72rem;
+  font-family: 'Courier New', Courier, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: all 0.1s;
+}
+
+.pageBtn:last-child {
+  border-right: none;
+}
+
+.pageBtn:hover:not(:disabled) {
+  background: #d0ede8;
+  color: #007a6c;
+}
+
+.pageBtn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ── Misc ────────────────────────────────────────────────────────────────── */
+
+.loading {
+  color: #b0a888;
+  font-size: 0.8rem;
+  font-family: 'Courier New', Courier, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.loading::after {
+  content: ' ...';
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.empty {
+  color: #b0a888;
+  font-size: 0.8rem;
+  font-family: 'Courier New', Courier, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 1rem 0;
+}
+
+.errorBox {
+  background: #f8e8ec;
+  border: 1px solid #e8a0b0;
+  border-radius: 2px;
+  padding: 1rem;
+  color: #cc2244;
+  font-size: 0.78rem;
+  font-family: 'Courier New', Courier, monospace;
+}

@@ -9,6 +9,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<Goal> Goals => Set<Goal>();
     public DbSet<Milestone> Milestones => Set<Milestone>();
     public DbSet<BasketballGame> BasketballGames => Set<BasketballGame>();
+    public DbSet<WhoopToken> WhoopTokens => Set<WhoopToken>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

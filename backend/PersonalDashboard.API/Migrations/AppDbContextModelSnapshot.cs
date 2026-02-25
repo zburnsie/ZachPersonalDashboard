@@ -165,6 +165,29 @@ namespace PersonalDashboard.API.Migrations
                     b.ToTable("Milestones");
                 });
 
+            modelBuilder.Entity("PersonalDashboard.API.Models.Entities.WhoopToken", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AccessToken")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("RefreshToken")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("WhoopTokens");
+                });
+
             modelBuilder.Entity("PersonalDashboard.API.Models.Entities.BasketballGame", b =>
                 {
                     b.OwnsOne("PersonalDashboard.API.Models.Entities.BasketballStats", "Stats", b1 =>

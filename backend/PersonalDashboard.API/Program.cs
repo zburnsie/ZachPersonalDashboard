@@ -19,7 +19,7 @@ builder.Services.AddHttpClient();
 
 // Application services
 builder.Services.AddSingleton<SpotifyService>();
-builder.Services.AddSingleton<WhoopService>();
+builder.Services.AddScoped<WhoopService>();
 builder.Services.AddScoped<LetterboxdService>();
 
 // JWT Auth
@@ -101,4 +101,4 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 
-app.Run();
+app.Run("http://localhost:5225");

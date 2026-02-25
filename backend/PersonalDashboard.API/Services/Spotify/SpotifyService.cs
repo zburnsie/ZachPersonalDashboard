@@ -18,6 +18,8 @@ public class SpotifyService(IConfiguration config, IHttpClientFactory httpClient
     private static string? _refreshToken;
     private static DateTime _tokenExpiry = DateTime.MinValue;
 
+    public bool IsConnected => _refreshToken is not null;
+
     public string GetAuthorizationUrl()
     {
         var scopes = "user-read-currently-playing user-read-recently-played user-top-read";
@@ -125,4 +127,5 @@ public class SpotifyService(IConfiguration config, IHttpClientFactory httpClient
         var data = await GetAsync($"/me/top/artists?time_range={timeRange}&limit={Math.Min(limit, 50)}");
         return data;
     }
+
 }

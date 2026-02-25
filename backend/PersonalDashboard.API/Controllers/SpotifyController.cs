@@ -7,14 +7,21 @@ namespace PersonalDashboard.API.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Authorize]
-public class SpotifyController(SpotifyService spotify) : ControllerBase
+public class SpotifyController(SpotifyService spotify, IConfiguration config) : ControllerBase
 {
     [HttpGet("callback")]
     [AllowAnonymous]
-    public async Task<IActionResult> Callback([FromQuery] string code, [FromQuery] string state)
+    public async Task<IActionResult> Callback([FromQuery] string code, [FromQuery] string? state)
     {
         await spotify.ExchangeCodeAsync(code);
-        return Redirect("/");
+        var frontendUrl = config["Frontend:BaseUrl"] ?? "http://localhost:5173";
+        return Redirect($"{frontendUrl}/music");
+    }
+
+    [HttpGet("status")]
+    public IActionResult GetStatus()
+    {
+        return Ok(new { connected = spotify.IsConnected });
     }
 
     [HttpGet("auth-url")]
